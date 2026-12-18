@@ -3,7 +3,7 @@
 <h1 align="center">Eris Ezio's Launcher</h1>
 
 <p align="center">
-🇫🇷 Français · 🇬🇧 <i>English, Deutsch, Italiano, Русский and 日本語 are available in the app.</i>
+🇫🇷 Français · 🇬🇧 <i>English, Deutsch, Italiano, Русский, 日本語, Español and Português are available in the app.</i>
 </p>
 
 <p align="center">
@@ -12,10 +12,10 @@ Ouvre jusqu'à 60 fenêtres d'émulateur, chacune avec sa propre horloge,<br>et 
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.9.1-3c6eb4" alt="Version 1.9.1">
+<img src="https://img.shields.io/badge/version-2.0.0-3c6eb4" alt="Version 2.0.0">
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d6" alt="Windows 10 | 11">
 <img src="https://img.shields.io/badge/licence-MIT-2f8a4f" alt="Licence MIT">
-<img src="https://img.shields.io/badge/langues-FR%20%7C%20EN%20%7C%20DE%20%7C%20IT%20%7C%20RU%20%7C%20JA-ce3c60" alt="Langues">
+<img src="https://img.shields.io/badge/langues-FR%20%7C%20EN%20%7C%20DE%20%7C%20IT%20%7C%20RU%20%7C%20JA%20%7C%20ES%20%7C%20PT-ce3c60" alt="Langues">
 </p>
 
 <p align="center">
@@ -50,8 +50,17 @@ En shiny hunting sur émulateur, chaque fenêtre doit démarrer avec une heure d
 - **Glisser-déposer** de la ROM, de la cartouche GBA et de la sauvegarde.
 - **Bouton ARRÊTER** pour stopper l'ouverture à tout moment.
 - **Interface inspirée du menu de la Nintendo DS**, nette en 1080p comme en 4K.
-- **6 langues** : français, anglais, allemand, italien, russe et japonais, au choix dans la barre du haut.
-- **Réglages mémorisés** séparément pour chaque émulateur.
+- **8 langues** : français, anglais, allemand, italien, russe, japonais, espagnol et portugais, au choix dans la barre du haut.
+- **Réglages mémorisés** séparément pour chaque émulateur, copiés automatiquement dans `Documents\Eris Ezio's Launcher\Réglages`.
+- **Sauvegardes protégées** : copie automatique de la sauvegarde du jeu avant chaque lancement.
+- **Bibliothèque de jeux** avec le titre et l'icône lus dans les ROM (DS, 3DS, GBA).
+- **Relancer une seule fenêtre** à sa place, avec son horloge avancée du temps écoulé, et bouton **Remettre en ordre**, même après avoir fermé le launcher.
+- **Lancement intelligent** (attend que chaque émulateur soit prêt), progression avec **temps restant**, alerte si la mémoire risque de manquer.
+- **Grille avec aperçu** : zone de l'écran, alignement, marge, sens de remplissage.
+- **Options** : thème sombre, couleur préférée façon DS, animations, taille du texte, priorité des émulateurs, fenêtres sans barre de titre (expérimental).
+- **Tout au clavier** (Entrée = Lancer, Échap = Arrêter, flèches comme sur la DS) et toujours à la souris, boutons **− / +**.
+- **Mises à jour automatiques**, alerte des nouvelles versions des émulateurs, **guide en images** intégré (bouton « ? »).
+- **Ne consomme rien** une fois le lancement fini : tu peux fermer le launcher.
 - **Bot de pêche automatique** pour Pokémon Diamant, Perle, Platine, HeartGold, SoulSilver, Noire, Blanche, Noire 2 et Blanche 2 sur DeSmuME, et pour Rubis, Saphir, Émeraude, Rouge Feu et Vert Feuille sur mGBA.
 
 ## 🎮 Émulateurs pris en charge
@@ -68,7 +77,8 @@ Le décalage en quinconce peut être activé ou désactivé pour chaque émulate
 
 ## 📥 Installation
 
-1. Télécharge le fichier **ErisEzioLauncher….exe** dans la page [Releases](../../releases/latest). Aucune installation n'est nécessaire.
+1. Télécharge **ErisEzioLauncher2.0.0-Setup.exe** dans la page [Releases](../../releases/latest) et lance-le : il installe le launcher pour toi seul (sans droits administrateur), crée les raccourcis et peut reprendre les réglages d'une ancienne version. La désinstallation se fait depuis **Paramètres > Applications installées**.
+   Tu préfères sans installation ? Prends simplement **ErisEzioLauncher2.0.0.exe** et pose-le où tu veux.
 2. Télécharge **RunAsDate** (gratuit) sur le site de NirSoft : <https://www.nirsoft.net/utils/run_as_date.html>.
    Prends la version **64 bits** si ton émulateur est en 64 bits, ce qui est le cas de la plupart aujourd'hui.
 3. Installe le ou les émulateurs que tu utilises. Dans leurs réglages, l'horloge du jeu doit suivre **l'heure du PC**.
@@ -101,15 +111,27 @@ Dépose un fichier n'importe où sur la fenêtre, le launcher reconnaît son typ
 
 ### Sauvegardes
 
-- Une sauvegarde déposée est installée **au moment du lancement**, là où l'émulateur la lit :
+- Glisse une sauvegarde sur le launcher (ou clique sur **…** dans la carte Sauvegarde) : elle est rangée dans `Documents\Eris Ezio's Launcher\Sauvegardes\<jeu>` et utilisée pour toutes les fenêtres.
+- Elle est installée **au moment du lancement**, là où l'émulateur la lit :
   - à côté de la ROM, avec le même nom, en `.sav` (melonDS, VisualBoyAdvance, mGBA) ;
   - dans le dossier `Battery` de DeSmuME, en `.dsv`.
-- **L'ancienne sauvegarde n'est jamais perdue** : elle est d'abord copiée en `nom.sav.bak-date-heure`.
-- Elle ne sert **qu'une seule fois**, pour ne jamais écraser ta progression aux lancements suivants.
+- **Rien n'est jamais perdu** : avant chaque lancement, la sauvegarde du jeu est copiée dans `Copies auto` (les 15 dernières sont gardées).
+- Le choix ne sert **qu'une seule fois**, pour ne jamais écraser ta progression aux lancements suivants.
 - Les `.dsv` de DeSmuME sont convertis automatiquement pour melonDS, VisualBoyAdvance et mGBA.
 - Sans sauvegarde déposée, chaque émulateur utilise **sa sauvegarde habituelle**.
 
 > 💡 Toutes les fenêtres partagent le même fichier de sauvegarde : **ne sauvegarde que dans la fenêtre du shiny**.
+
+### Après le lancement
+
+Quand tout est rangé, la barre du bas indique **« Tu peux fermer le launcher »** : il ne tourne plus du tout. En le rouvrant, la carte **Session en cours** propose :
+
+- **Remettre en ordre** : chaque fenêtre reprend sa taille, sa place et son ordre, sans rien relancer ;
+- **Relancer une fenêtre…** : la fenêtre choisie est relancée à sa place, avec son horloge **avancée du temps écoulé** depuis son lancement (et la même sauvegarde).
+
+### Mises à jour
+
+Une fois par jour au démarrage, le launcher regarde s'il existe une nouvelle version (page Releases de ce dépôt) et te la propose ; une fenêtre « Quoi de neuf ? » s'affiche après la mise à jour. Il te prévient aussi quand une nouvelle version de melonDS, DeSmuME, mGBA, VisualBoyAdvance-M ou Azahar sort. Tout se désactive dans les options.
 
 ## 📘 Guide illustré (PDF)
 
@@ -148,7 +170,7 @@ En coulisses, le launcher copie le script dans le dossier `Lua` de DeSmuME sous 
 
 Pour Pokémon **Rubis, Saphir, Émeraude, Rouge Feu et Vert Feuille** (toutes langues, Émeraude avec correctif de RNG compris), le launcher prépare un bot de pêche pour mGBA.
 
-1. Choisis **mGBA**, coche **Lancer le bot de pêche automatique**, glisse ta ROM puis clique sur **LANCER**.
+1. Choisis **mGBA**, choisis la **taille des fenêtres** (x1 à x8), coche **Lancer le bot de pêche automatique**, glisse ta ROM puis clique sur **LANCER**.
 2. Après l'ouverture des fenêtres, le launcher charge le bot dans chacune (il ouvre lui-même *Outils > Scripting* puis le script) : **ne touche ni à la souris ni au clavier** pendant quelques secondes. Utilise **mGBA 0.10.5** (version stable) : les versions de développement actuelles pour Windows ne savent pas exécuter les scripts.
 3. Canne enregistrée sur **Select** : lance la première pêche avec **Select**. Le bot ferre au « ! », ferme les messages d'échec et relance la canne.
 4. En combat, **Select** fait fuir. Shiny : sauvegarde d'état dans l'emplacement 9, puis l'image est figée au moment des étoiles ; **Start** (touche **Entrée** par défaut) pour reprendre la main.
@@ -162,7 +184,8 @@ Chaque émulateur a son fichier de réglages à côté de l'exe : `LanceurMelonD
 | Clé | Rôle | Défaut |
 |---|---|---|
 | `pasVertical` | Décalage vertical entre deux lignes, en pixels (`0` = automatique) | `0` |
-| `delaiLancement` | Pause entre deux fenêtres, en secondes | `2` |
+| `delaiLancement` | Pause entre deux fenêtres, en secondes (seulement si le lancement intelligent est désactivé) | `2` |
+| `zone`, `alignement`, `marge`, `ordre` | Grille : réglés depuis le bouton **Grille…** | tout l'écran |
 | `tailleFenetre` | Taille imposée de la zone d'affichage (mGBA), par ex. `320x326` | — |
 | `retoucheBordures` | `1` = supprime le liseré gris de Windows 11 (déconseillé, peut rendre l'affichage instable) | `0` |
 
@@ -196,11 +219,19 @@ go build -ldflags "-s -w -H windowsgui" -o ErisEzioLauncher.exe .
 
 Le fichier `rsrc_windows_amd64.syso` contient l'icône et le manifeste Windows ; `go build` l'intègre automatiquement.
 
+L'installateur est dans `setup` : copie l'exe compilé dans `setup\payload\ErisEzioLauncher.exe` et le guide PDF dans `setup\payload\`, puis lance `setup\build.bat`.
+
+Pour publier une mise à jour automatique : crée une release GitHub dont le tag est la version (ex. `v2.0.1`) et joins-y `ErisEzioLauncher2.0.1.exe` ; le texte de la release s'affiche dans « Quoi de neuf ? ».
+
 ## 📜 Historique des versions
 
 | Version | Nouveautés |
 |---|---|
-| **1.9.1** | Scripts DS intégrés mis à jour (Diamant/Perle/Platine v20, HeartGold/SoulSilver, Noire/Blanche v4), guide PDF et scripts fournis à part |
+| **2.0.0** | Copie automatique de la sauvegarde avant chaque lancement, bibliothèque de jeux avec icônes (depuis la carte « ROM du jeu »), relance d'une seule fenêtre à sa place avec son horloge avancée, « Remettre en ordre », lancement intelligent, progression avec temps restant, alerte mémoire, grille avec aperçu (zone, alignement, marge, sens), thème sombre, couleur préférée DS, animations, taille du texte, priorité des émulateurs, fenêtres sans barre de titre (expérimental), boutons − / +, tout au clavier, réglages par défaut, copie des réglages dans Documents, mises à jour automatiques, alertes des nouvelles versions des émulateurs, fenêtre de bienvenue, guide en images, installateur, espagnol et portugais ; plus d'horloge dans la barre du haut et plus aucune activité une fois le lancement fini |
+| 1.15.2 | Nouvelle icône du launcher (logo Eris Ezio SH à fond Pokémon) |
+| **1.15.1** | melonDS, DeSmuME et Azahar : taille des fenêtres au choix (Auto, × 1.0 à × 4.0) sans barres noires ; chevauchement des lignes mesuré au pixel (seuls les écrans du haut restent visibles) ; taille, place et ordre revérifiés après le démarrage des jeux ; bot de pêche mGBA compatible avec mGBA installé dans Program Files |
+| 1.10.0 | mGBA : choix de la taille des fenêtres, de x1 à x8 |
+| 1.9.1 | Scripts DS intégrés mis à jour (Diamant/Perle/Platine v20, HeartGold/SoulSilver, Noire/Blanche v4), guide PDF et scripts fournis à part |
 | 1.9.0 | Bot GBA chargé automatiquement dans chaque fenêtre mGBA 0.10.5 (le launcher pilote le menu Scripting) |
 | 1.8.2 | Bot GBA : lance le combat quand un Pokémon mord, fuite fiable (passe les textes et réessaie), journal `bot_peche_gba.log` à côté du script |
 | 1.8.1 | mGBA : ROM GBA en taille x2 (480 x 320), fenêtres « Scripting » ignorées au rangement et masquées, bot qui attend que la ROM soit prête |
