@@ -1597,7 +1597,7 @@ func auDemarrage() {
 		dlgBienvenue()
 	} else if ancienne != "" && ancienne != version {
 		notes := T("nouveautes200")
-		if n := glob["notesMaj"]; n != "" && !strings.HasPrefix(version, "2.0.") {
+		if n := glob["notesMaj"]; n != "" { // texte de la release GitHub
 			notes = strings.ReplaceAll(n, "\\n", "\n")
 		}
 		delete(glob, "notesMaj")

@@ -103,7 +103,7 @@ const (
 var in = bufio.NewReader(os.Stdin)
 
 // Version du lanceur : X.Y.Z (X = version, Y = ajout majeur, Z = révision).
-var version = "2.0.0"
+var version = "2.0.1"
 
 // Émulateur choisi au démarrage (menu).
 var variante = ""

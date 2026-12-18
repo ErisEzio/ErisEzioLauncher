@@ -12,7 +12,7 @@ Ouvre jusqu'à 60 fenêtres d'émulateur, chacune avec sa propre horloge,<br>et 
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-2.0.0-3c6eb4" alt="Version 2.0.0">
+<img src="https://img.shields.io/badge/version-2.0.1-3c6eb4" alt="Version 2.0.1">
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d6" alt="Windows 10 | 11">
 <img src="https://img.shields.io/badge/licence-MIT-2f8a4f" alt="Licence MIT">
 <img src="https://img.shields.io/badge/langues-FR%20%7C%20EN%20%7C%20DE%20%7C%20IT%20%7C%20RU%20%7C%20JA%20%7C%20ES%20%7C%20PT-ce3c60" alt="Langues">
@@ -77,8 +77,8 @@ Le décalage en quinconce peut être activé ou désactivé pour chaque émulate
 
 ## 📥 Installation
 
-1. Télécharge **ErisEzioLauncher2.0.0-Setup.exe** dans la page [Releases](../../releases/latest) et lance-le : il installe le launcher pour toi seul (sans droits administrateur), crée les raccourcis et peut reprendre les réglages d'une ancienne version. La désinstallation se fait depuis **Paramètres > Applications installées**.
-   Tu préfères sans installation ? Prends simplement **ErisEzioLauncher2.0.0.exe** et pose-le où tu veux.
+1. Télécharge **ErisEzioLauncher2.0.1-Setup.exe** dans la page [Releases](../../releases/latest) et lance-le : il installe le launcher pour toi seul (sans droits administrateur), crée les raccourcis et peut reprendre les réglages d'une ancienne version. La désinstallation se fait depuis **Paramètres > Applications installées**.
+   Tu préfères sans installation ? Prends simplement **ErisEzioLauncher2.0.1.exe** et pose-le où tu veux.
 2. Télécharge **RunAsDate** (gratuit) sur le site de NirSoft : <https://www.nirsoft.net/utils/run_as_date.html>.
    Prends la version **64 bits** si ton émulateur est en 64 bits, ce qui est le cas de la plupart aujourd'hui.
 3. Installe le ou les émulateurs que tu utilises. Dans leurs réglages, l'horloge du jeu doit suivre **l'heure du PC**.
@@ -227,7 +227,8 @@ Pour publier une mise à jour automatique : crée une release GitHub dont le tag
 
 | Version | Nouveautés |
 |---|---|
-| **2.0.0** | Copie automatique de la sauvegarde avant chaque lancement, bibliothèque de jeux avec icônes (depuis la carte « ROM du jeu »), relance d'une seule fenêtre à sa place avec son horloge avancée, « Remettre en ordre », lancement intelligent, progression avec temps restant, alerte mémoire, grille avec aperçu (zone, alignement, marge, sens), thème sombre, couleur préférée DS, animations, taille du texte, priorité des émulateurs, fenêtres sans barre de titre (expérimental), boutons − / +, tout au clavier, réglages par défaut, copie des réglages dans Documents, mises à jour automatiques, alertes des nouvelles versions des émulateurs, fenêtre de bienvenue, guide en images, installateur, espagnol et portugais ; plus d'horloge dans la barre du haut et plus aucune activité une fois le lancement fini |
+| **2.0.1** | Taille des fenêtres DS / 3DS (× 1.0 à × 4.0) : plus de bandes noires en haut et en bas des écrans (mesurées puis retirées), vérification supplémentaire à 14 s |
+| 2.0.0 | Copie automatique de la sauvegarde avant chaque lancement, bibliothèque de jeux avec icônes (depuis la carte « ROM du jeu »), relance d'une seule fenêtre à sa place avec son horloge avancée, « Remettre en ordre », lancement intelligent, progression avec temps restant, alerte mémoire, grille avec aperçu (zone, alignement, marge, sens), thème sombre, couleur préférée DS, animations, taille du texte, priorité des émulateurs, fenêtres sans barre de titre (expérimental), boutons − / +, tout au clavier, réglages par défaut, copie des réglages dans Documents, mises à jour automatiques, alertes des nouvelles versions des émulateurs, fenêtre de bienvenue, guide en images, installateur, espagnol et portugais ; plus d'horloge dans la barre du haut et plus aucune activité une fois le lancement fini |
 | 1.15.2 | Nouvelle icône du launcher (logo Eris Ezio SH à fond Pokémon) |
 | **1.15.1** | melonDS, DeSmuME et Azahar : taille des fenêtres au choix (Auto, × 1.0 à × 4.0) sans barres noires ; chevauchement des lignes mesuré au pixel (seuls les écrans du haut restent visibles) ; taille, place et ordre revérifiés après le démarrage des jeux ; bot de pêche mGBA compatible avec mGBA installé dans Program Files |
 | 1.10.0 | mGBA : choix de la taille des fenêtres, de x1 à x8 |

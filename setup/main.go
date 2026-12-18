@@ -15,7 +15,7 @@ import (
 	"unsafe"
 )
 
-const version = "2.0.0"
+const version = "2.0.1"
 
 //go:embed payload/ErisEzioLauncher.exe
 var launcherExe []byte

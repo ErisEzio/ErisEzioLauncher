@@ -462,6 +462,14 @@ func lancerSession(s session, etat func(string), avance func(int, int)) error {
 	time.Sleep(1500 * time.Millisecond)
 	s.plan.fin() // le dernier émulateur a lu sa sauvegarde : celle du jeu revient
 	ok := rangerFenetres(fen, g, s.tailleW, s.tailleH, opts.sansBarre)
+	if s.facteur > 0 && emu.totalW > 0 && corrigerBarres(fen, &s.tailleW, &s.tailleH) {
+		ok = rangerFenetres(fen, g, s.tailleW, s.tailleH, opts.sansBarre)
+		if s.facteur > 0 && emu.totalW > 0 && corrigerBarres(fen, &s.tailleW, &s.tailleH) {
+			ok = rangerFenetres(fen, g, s.tailleW, s.tailleH, opts.sansBarre)
+		}
+		sauve.TailleW, sauve.TailleH = s.tailleW, s.tailleH
+		ecrireSessionSauvee(sauve)
+	}
 	if botActif && botMgbaClavier && !arret.Load() {
 		etat(T("botChargement"))
 		time.Sleep(1500 * time.Millisecond) // le temps que les jeux démarrent
@@ -477,8 +485,8 @@ func lancerSession(s session, etat func(string), avance func(int, int)) error {
 
 	// Les émulateurs reprennent parfois leur propre taille ou passent devant en démarrant
 	// le jeu (ex. melonDS repasse en « 2x ») : on remet tout en ordre à 2, 5 et 9 s.
-	for k, d := range []time.Duration{2 * time.Second, 3 * time.Second, 4 * time.Second} {
-		etat(T("verification", k+1, 3))
+	for k, d := range []time.Duration{2 * time.Second, 3 * time.Second, 4 * time.Second, 5 * time.Second} {
+		etat(T("verification", k+1, 4))
 		time.Sleep(d)
 		ok = rangerFenetres(fen, g, s.tailleW, s.tailleH, opts.sansBarre)
 		if botActif {
@@ -494,6 +502,102 @@ func lancerSession(s session, etat func(string), avance func(int, int)) error {
 	etat(T("termine2", ok, s.n, formatHorloge(s.depart, s.unite), formatHorloge(fin, s.unite)))
 	son("fini")
 	return nil
+}
+
+// Barres noires autour des écrans DS / 3DS (taille × 1.0 à × 4.0) : l'émulateur garde les
+// proportions des écrans, donc une zone d'affichage un peu trop haute (ou trop large) donne des
+// bandes noires en haut et en bas (ou sur les côtés). On les mesure sur une fenêtre passée devant,
+// puis on retire exactement leur hauteur à toutes les fenêtres. Renvoie true si la taille a changé.
+func corrigerBarres(fen []uintptr, tw, th *int32) bool {
+	var h uintptr
+	for i := len(fen) - 1; i >= 0; i-- {
+		if fen[i] != 0 {
+			if v, _, _ := pIsWindow.Call(fen[i]); v != 0 {
+				h = fen[i]
+				break
+			}
+		}
+	}
+	if h == 0 {
+		return false
+	}
+	auPremierPlan(h)
+	time.Sleep(250 * time.Millisecond)
+	defer ordonnerPlans(fen)
+	barres := hauteurBarres(h)
+	if barres < 0 {
+		return false
+	}
+	c := rectClient(h)
+	haut, bas, gauche, droite := bandesNoires(RECT{c.Left, c.Top + barres, c.Right, c.Bottom})
+	W, H := c.Right-c.Left, c.Bottom-c.Top-barres
+	change := false
+	// Bandes symétriques et raisonnables (un écran tout noir, pendant le démarrage, est ignoré).
+	if haut >= 2 && bas >= 2 && abs32(haut-bas) <= 3 && haut+bas < H/4 {
+		*th -= haut + bas
+		change = true
+	}
+	if gauche >= 2 && droite >= 2 && abs32(gauche-droite) <= 3 && gauche+droite < W/4 {
+		*tw -= gauche + droite
+		change = true
+	}
+	if change {
+		journal("Bandes noires corrigées : haut %d, bas %d, gauche %d, droite %d px -> zone d'affichage %dx%d", haut, bas, gauche, droite, *tw, *th)
+	}
+	return change
+}
+
+func abs32(v int32) int32 {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+// Épaisseur des bandes noires (noir pur) en haut, en bas, à gauche et à droite d'une zone de l'écran.
+func bandesNoires(z RECT) (haut, bas, gauche, droite int32) {
+	dc, _, _ := pGetDCm.Call(0)
+	if dc == 0 {
+		return
+	}
+	defer pReleaseDCm.Call(0, dc)
+	noir := func(x, y int32) bool {
+		p, _, _ := pGetPixelm.Call(dc, uintptr(x), uintptr(y))
+		return p&0xFFFFFF == 0
+	}
+	W, H := z.Right-z.Left, z.Bottom-z.Top
+	if W < 40 || H < 40 {
+		return
+	}
+	ligneNoire := func(y int32) bool {
+		for k := int32(1); k <= 7; k++ {
+			if !noir(z.Left+W*k/8, y) {
+				return false
+			}
+		}
+		return true
+	}
+	colonneNoire := func(x int32) bool {
+		for k := int32(1); k <= 7; k++ {
+			if !noir(x, z.Top+H*k/8) {
+				return false
+			}
+		}
+		return true
+	}
+	for haut < H/3 && ligneNoire(z.Top+haut) {
+		haut++
+	}
+	for bas < H/3 && ligneNoire(z.Bottom-1-bas) {
+		bas++
+	}
+	for gauche < W/3 && colonneNoire(z.Left+gauche) {
+		gauche++
+	}
+	for droite < W/3 && colonneNoire(z.Right-1-droite) {
+		droite++
+	}
+	return
 }
 
 // Garde la dernière taille mesurée (pour l'aperçu de la grille), écrite par le fil de l'interface.
